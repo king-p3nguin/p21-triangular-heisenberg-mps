@@ -1,0 +1,11 @@
+.venv/
+.ruff_cache/
+package/
+scratch/
+submission/mps.npz
+src/*.so
+src/sa_order_fast
+src/__pycache__/
+__pycache__/
+*.pyc
+issue_*.md
