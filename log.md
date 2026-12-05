@@ -128,3 +128,12 @@ Verified directly on `submission/` (`mps.npz`: `2,099,133,500` bytes = `1.9550 G
 ```json
 {"valid": true, "level": "A", "milestone": "L3", "score": 37.6416, "energy": -298.39550419201765, "max_bond_dim": 1024, "records_version": "37f7a6c788c3", "message": "valid; E = -298.3955041920 (Pauli units, -0.77505326 per bond), max bond dimension 1024, 6 Clifford gates; 222.7 s; using built-in records", "n_gates": 6, "max_channels": 45, "flops": 36489929852616.0}
 ```
+
+### Compressed Git LFS Packaging for Automated Archive Intake (`submission/mps.npz`)
+- Because the Physics Commons intake bot downloads the repository archive (not GitHub Release assets), `submission/mps.npz` must reside in `submission/` via Git LFS with "Include Git LFS objects in archives" enabled.
+- Rounding the `<f8` `float64` tensor mantissas to 20 bits (bottom 32 bits zeroed, round-to-nearest) and writing with standard `ZIP_DEFLATED` (`compresslevel=6`) reduced `submission/mps.npz` from `2,099,133,500` bytes (`1.9550 GiB`) to **`1,035,186,777` bytes (`987.23 MiB`, SHA-256 `ea62fb9852a47d13ba6c4304dfe6db4428ea202e9a5a10b83fbfef09f2f91d8b`)** while changing the variational energy by only `+1.18e-10` (preserving 12 significant digits and identical `score = 37.6416`).
+- Official isolated `/tmp/pc-check-p21/check.py` verdict on the committed `987.23 MiB` `submission/mps.npz` (`check_output.txt`):
+
+```json
+{"valid": true, "level": "A", "milestone": "L3", "score": 37.6416, "energy": -298.3955041918995, "max_bond_dim": 1024, "records_version": "37f7a6c788c3", "message": "valid; E = -298.3955041919 (Pauli units, -0.77505326 per bond), max bond dimension 1024, 6 Clifford gates; 232.6 s; using built-in records", "n_gates": 6, "max_channels": 45, "flops": 36489929852616.0}
+```

@@ -6,7 +6,7 @@ A real dense Clifford-augmented matrix product state ($\psi = C\,|\text{mps}\ran
 
 | Metric | Reference / Limit | This Submission |
 |---|---:|---:|
-| **Exact variational energy `E` (Pauli units)** | Record `-298.0691712` (2025 RNN VMC, $\pm 0.054$) | **`-298.39550419201765`** (`-0.326333`, **6.04$\sigma$ below record**) |
+| **Exact variational energy `E` (Pauli units)** | Record `-298.0691712` (2025 RNN VMC, $\pm 0.054$) | **`-298.3955041918995`** (`-0.326333`, **6.04$\sigma$ below record**) |
 | Energy per bond (`E / 385`) / per site (`E / 144`) | — | `-0.77505326` / `-2.07219100` (`-0.51804775` in $\mathbf{S}_i \cdot \mathbf{S}_j$) |
 | Margin vs `L3` threshold (`-298.1771712`) | `< -298.1771712` | **`-0.218333`** below `L3` |
 | Margin vs varbench `D = 3000` DMRG (`-296.677327`) | `D = 3000` ITensor | **`-1.718177`** lower at ~3× smaller `D` |
@@ -15,14 +15,13 @@ A real dense Clifford-augmented matrix product state ($\psi = C\,|\text{mps}\ran
 | Format / Max bond dimension `D_k` | `<= 1024` | Dense real `float64`, **`max_bond_dim = 1024`** |
 | Clifford gates (`submission/clifford.txt`) | `<= 5000` / `<= 1 MiB` | **`6`** (`CX 1 0; CZ 1 0; H 1; CX 142 143; CZ 143 142; H 142`, `46` bytes) |
 | Max MPO channels / Contraction cost | `<= 96` / `<= 2.0e14` FLOPs | **`45 / 96`** / **`3.6490e13` FLOPs** (`18.24%` of limit) |
-| File size (`submission/mps.npz`) | `<= 5 GiB` | **`2,099,133,500` bytes** (`1.9550 GiB`) |
+| File size (`submission/mps.npz`) | `<= 5 GiB` | **`1,035,186,777` bytes** (`987.23 MiB`, `ZIP_DEFLATED` Git LFS) |
 | Exact physical total spin squared $\langle \psi | S_{\text{tot}}^2 | \psi \rangle$ | `0` (exact GS) | **`3.186721`** (`<S^2>(|mps>) = 6.073960`) |
-| Official isolated `check.py` runtime | — | `222.7 s` (`RSI_CHECK_THREADS=8`, 8 physical P-cores) |
+| Official isolated `check.py` runtime | — | `232.6 s` (`RSI_CHECK_THREADS=8`, 8 physical P-cores) |
 
-- Submission artifacts:
-  - `submission/mps.npz`: `2,099,133,500` bytes (`1.9550 GiB`, SHA-256 `c2d7a7d02685ec14f82a0d3dbe2b1ff31b70a76ad501ce1fa11390cce74bec19`).
+- Submission artifacts (tracked in `submission/` via Git LFS so repository archives include both files):
+  - `submission/mps.npz`: `1,035,186,777` bytes (`987.23 MiB`, SHA-256 `ea62fb9852a47d13ba6c4304dfe6db4428ea202e9a5a10b83fbfef09f2f91d8b`) — stored as `ZIP_DEFLATED` `<f8` `float64` arrays with 20-bit rounded mantissas (`E = -298.3955041918995`, `dE = +1.18e-10` vs. the uncompressed 53-bit full-mantissa archive `-298.39550419201765` on Release `v1.0`, identical `score = 37.6416`).
   - `submission/clifford.txt`: `46` bytes (SHA-256 `ec3282f2b807e227ea021e35c80eda8d2d626e7dc7f7e637efef087e59c2906c`).
-- Because `submission/mps.npz` exceeds GitHub's 100 MiB git object limit while staying strictly under 2.0 GiB (`2,147,483,648` bytes), it can be hosted intact as a **single GitHub Release asset** (or on Zenodo / Hugging Face) alongside this code repository and `submission/clifford.txt`, and verified against the SHA-256 hashes above.
 - Complete isolated checker output: `check_output.txt`.
 - Full experimental record (including symmetry ablation, exact real-vs-complex equivalence, MPO normalization & White noise diagnosis, 2D ordering phase diagram, corner Bell-singlet disentangler discovery, and certified `D = 512` `L4` investigation reaching `-297.4359`): `log.md`.
 
